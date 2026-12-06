@@ -1,0 +1,1451 @@
+
+:root {
+    --navy: #102c46;
+    --blue: #1684b8;
+    --light-blue: #eaf5fb;
+    --background: #f4f7fb;
+    --text: #25364a;
+    --muted: #718096;
+    --white: #ffffff;
+    --border: #e4eaf0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: var(--navy);
+    color: white;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding-left: 10px;
+}
+
+.brand-icon {
+    background: var(--blue);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.brand h2 {
+    font-size: 21px;
+}
+
+.brand small {
+    color: #9bb6cb;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.nav-heading {
+    color: #8fa9bd;
+    font-size: 10px;
+    font-weight: bold;
+    margin: 20px 10px 10px;
+    letter-spacing: 1.5px;
+}
+
+.nav-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #d7e4ed;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #214b69;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 10px;
+    color: #9bb6cb;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.topbar-title h3 {
+    font-size: 17px;
+}
+
+.topbar-title small {
+    color: var(--muted);
+}
+
+.student-label {
+    background: var(--light-blue);
+    color: var(--navy);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 22px;
+}
+
+.content-area {
+    padding: 30px;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.page.hidden {
+    display: none;
+}
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+    background: linear-gradient(120deg, #103b5a, #187eac);
+    color: white;
+    border-radius: 15px;
+    padding: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.eyebrow {
+    color: #b9e4f6;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.welcome-banner h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 12px;
+}
+
+.welcome-banner p {
+    max-width: 570px;
+    color: #d8ebf5;
+    line-height: 1.7;
+}
+
+.banner-icon {
+    font-size: 85px;
+}
+
+.primary-btn {
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.primary-btn:hover {
+    background: #086b9c;
+}
+
+.secondary-btn,
+.back-btn {
+    background: var(--light-blue);
+    color: var(--navy);
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat-card span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: var(--navy);
+    margin: 8px 0;
+}
+
+.stat-card small {
+    color: var(--muted);
+}
+
+/* SUBJECTS */
+
+.section-heading {
+    margin: 30px 0 18px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.section-heading p,
+.page-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.subject-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.subject-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #102c4610;
+}
+
+.subject-card h3 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.subject-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.subject-card button {
+    margin-top: 18px;
+    border: none;
+    background: var(--light-blue);
+    color: #086b9c;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.subject-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.recent-box {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* NOTES AREA */
+
+.notes-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+    align-items: start;
+}
+
+.topic-sidebar,
+.notes-content,
+.quiz-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.topic-sidebar h3 {
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.topic-sidebar p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.topic-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 11px;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.topic-button:hover,
+.topic-button.active {
+    background: var(--light-blue);
+    color: #0873a5;
+}
+
+.notes-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 17px;
+    margin-bottom: 25px;
+}
+
+.notes-toolbar span {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.bookmark-btn {
+    background: #fff7df;
+    border: none;
+    color: #916a0b;
+    padding: 9px 12px;
+    border-radius: 7px;
+}
+
+.notes-content h1 {
+    color: var(--navy);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.notes-content h2 {
+    color: #116b98;
+    margin: 25px 0 10px;
+    font-size: 20px;
+}
+
+.notes-content h3 {
+    margin: 17px 0 8px;
+}
+
+.notes-content p,
+.notes-content li {
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.notes-content ul,
+.notes-content ol {
+    padding-left: 25px;
+    margin: 12px 0;
+}
+
+.info-box {
+    background: var(--light-blue);
+    padding: 17px;
+    border-left: 4px solid var(--blue);
+    margin: 20px 0;
+    border-radius: 5px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.revision-box {
+    background: #fff8e8;
+    border-left: 4px solid #e5a52e;
+    padding: 17px;
+    border-radius: 5px;
+    margin-top: 25px;
+}
+
+.revision-box h3 {
+    color: #926411;
+}
+
+.notes-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 30px;
+    padding-top: 20px;
+}
+
+.notes-actions .primary-btn {
+    margin-top: 0;
+}
+
+/* QUIZ AND BOOKMARKS */
+
+.quiz-card {
+    margin-top: 25px;
+    max-width: 750px;
+}
+
+.quiz-option {
+    display: block;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.quiz-option:hover {
+    background: var(--light-blue);
+}
+
+.quiz-option.correct {
+    border-color: #26965c;
+    background: #e7f8ed;
+}
+
+.quiz-option.incorrect {
+    border-color: #d84c4c;
+    background: #fff0f0;
+}
+
+.saved-topic {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 17px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.saved-topic button {
+    border: none;
+    background: var(--light-blue);
+    color: var(--navy);
+    padding: 9px;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .notes-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        position: fixed;
+        z-index: 10;
+        height: 100vh;
+        left: -260px;
+        transition: 0.3s;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 15px;
+        gap: 12px;
+    }
+
+    .student-label {
+        display: none;
+    }
+
+    .content-area {
+        padding: 16px;
+    }
+
+    .subject-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 23px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+}
+
+/* =========================================
+   MEDMICRO STUDY HUB
+   CREATOR BRANDING
+   Created and developed by CHRISPINUS OBUBA
+========================================= */
+
+/* Creator name in the sidebar */
+.creator-label {
+    display: block;
+    margin-top: 7px;
+    color: #38bdf8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Dashboard welcome banner */
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #102c46, #155e75);
+    border-radius: 18px;
+    padding: 38px;
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(15, 45, 70, 0.15);
+}
+
+/* Welcome heading */
+.welcome-banner h1 {
+    color: #ffffff;
+    font-size: 32px;
+    margin: 12px 0;
+    line-height: 1.3;
+}
+
+/* Creator's name */
+.creator-name {
+    color: #7dd3fc;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin: 18px 0 4px;
+}
+
+/* Creator's professional title */
+.creator-role {
+    color: #bae6fd;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+
+/* Welcome description */
+.welcome-banner p:not(.eyebrow):not(.creator-role) {
+    color: #e0f2fe;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* Welcome eyebrow */
+.welcome-banner .eyebrow {
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* Microscope illustration */
+.banner-icon {
+    font-size: 100px;
+    opacity: 0.9;
+}
+
+/* Main action button */
+.welcome-banner .primary-btn {
+    margin-top: 18px;
+}
+
+/* Professional footer */
+footer {
+    margin-top: 45px;
+    padding: 30px 20px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+}
+
+footer h3 {
+    color: #102c46;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+footer .footer-creator {
+    color: #155e75;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+footer .footer-creator strong {
+    color: #102c46;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+footer p {
+    margin: 7px 0;
+}
+
+footer small {
+    display: block;
+    margin-top: 12px;
+    line-height: 1.7;
+    font-size: 11px;
+}
+
+/* Mobile-friendly creator branding */
+@media (max-width: 600px) {
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+
+    .creator-name {
+        font-size: 19px;
+        letter-spacing: 1px;
+    }
+
+    .banner-icon {
+        font-size: 65px;
+    }
+}
+
+/* =========================================
+   MEDMICRO - MOBILE RESPONSIVENESS UPGRADE
+========================================= */
+
+/* Prevent unwanted horizontal scrolling */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.app {
+    width: 100%;
+    min-width: 0;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+/* Make the mobile sidebar easier to navigate */
+.sidebar {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+/* Improve notes and tables */
+.notes-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.notes-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: normal;
+}
+
+.notes-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+.notes-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.notes-content code {
+    overflow-wrap: anywhere;
+}
+
+/* Improve touch interaction */
+.nav-link,
+.topic-button,
+.primary-btn,
+.secondary-btn,
+.back-btn,
+.bookmark-btn {
+    min-height: 42px;
+}
+
+/* TABLET SCREENS */
+@media (max-width: 950px) {
+    .content-area {
+        padding: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notes-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .topic-sidebar {
+        max-height: 350px;
+        overflow-y: auto;
+    }
+}
+
+/* MOBILE SCREENS */
+@media (max-width: 650px) {
+    .sidebar {
+        width: 250px;
+        left: -260px;
+        top: 0;
+        bottom: 0;
+        height: 100dvh;
+        z-index: 1000;
+        box-shadow: 5px 0 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+        font-size: 25px;
+        padding: 8px;
+        color: #102c46;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 12px;
+        gap: 10px;
+    }
+
+    .topbar-title {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .topbar-title h3 {
+        font-size: 15px;
+    }
+
+    .topbar-title small {
+        font-size: 11px;
+    }
+
+    .student-label {
+        display: none;
+    }
+
+    .content-area {
+        padding: 14px;
+    }
+
+    .welcome-banner {
+        padding: 23px 18px;
+        border-radius: 13px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+
+    .creator-name {
+        font-size: 19px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .creator-role {
+        font-size: 11px;
+    }
+
+    .welcome-banner p {
+        font-size: 13px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    /* Two compact statistics columns */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 18px 0 25px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 25px;
+    }
+
+    .stat-card span {
+        font-size: 9px;
+    }
+
+    /* Single-column subject cards */
+    .subject-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .notes-content,
+    .topic-sidebar,
+    .quiz-card {
+        padding: 16px;
+    }
+
+    .notes-content h1 {
+        font-size: 23px;
+    }
+
+    .notes-content h2 {
+        font-size: 18px;
+    }
+
+    .notes-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .notes-actions {
+        flex-direction: column;
+    }
+
+    .notes-actions button {
+        width: 100%;
+    }
+
+    .saved-topic {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    footer {
+        padding: 22px 12px;
+        margin-top: 25px;
+    }
+
+    footer h3 {
+        font-size: 18px;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 380px) {
+    .content-area {
+        padding: 10px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 19px 15px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 22px;
+    }
+
+    .creator-name {
+        font-size: 17px;
+    }
+
+    .topbar-title h3 {
+        font-size: 13px;
+    }
+}
+
+/* MEDMICRO MAIN BRAND LOGO */
+
+.logo-container {
+    background: #ffffff;
+    border: 1px solid #e4eaf0;
+    border-radius: 15px;
+    padding: 12px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.main-logo {
+    display: block;
+    width: 100%;
+    max-width: 430px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Mobile logo adjustments */
+@media (max-width: 650px) {
+    .logo-container {
+        padding: 8px;
+        margin-bottom: 15px;
+    }
+
+    .main-logo {
+        max-width: 100%;
+    }
+}
+
+/* =====================================
+   STUDENT LEARNING PROGRESS PANEL
+===================================== */
+
+.progress-section {
+    margin: 28px 0;
+}
+
+.progress-card {
+    background: #ffffff;
+    border: 1px solid #e4eaf0;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(16, 44, 70, 0.04);
+}
+
+.progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.progress-label {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.progress-top h2 {
+    color: #12324d;
+    font-size: 32px;
+    margin: 7px 0 0;
+}
+
+.progress-icon {
+    font-size: 32px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #e8eef3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #168bb8, #16a085);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.progress-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.progress-details strong {
+    color: #12324d;
+    font-size: 22px;
+}
+
+.progress-details span {
+    color: #718096;
+    font-size: 12px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+    .progress-card {
+        padding: 18px;
+    }
+
+    .progress-top h2 {
+        font-size: 27px;
+    }
+}
+
+/* ======================================
+   DAILY STUDY GOALS AND STREAKS
+====================================== */
+
+.study-goals-section {
+    margin: 30px 0;
+}
+
+.study-goals-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.study-goal-card,
+.study-streak-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.study-goal-card h3 {
+    color: #172b4d;
+    margin: 10px 0;
+}
+
+.study-goal-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.goal-icon {
+    font-size: 30px;
+}
+
+.goal-setting {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.goal-setting input {
+    width: 85px;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.goal-setting button {
+    background: #0f766e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    cursor: pointer;
+}
+
+.goal-setting button:hover {
+    background: #115e59;
+}
+
+.daily-progress {
+    margin-top: 20px;
+}
+
+.daily-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#dailyGoalBar {
+    width: 0%;
+    height: 100%;
+    background: #0f9f83;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.daily-progress p {
+    margin-top: 10px;
+}
+
+.study-streak-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.streak-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.streak-item > span {
+    font-size: 38px;
+}
+
+.streak-item h2 {
+    font-size: 30px;
+    color: #0f766e;
+    margin: 0;
+}
+
+.streak-item p {
+    color: #64748b;
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+.streak-divider {
+    height: 1px;
+    background: #e5eaf0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+    .study-goals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .study-goal-card,
+    .study-streak-card {
+        padding: 20px;
+    }
+}
+
+
+/* ======================================
+   WEEKLY STUDY CALENDAR
+====================================== */
+
+.weekly-calendar-section {
+    margin: 30px 0;
+}
+
+.weekly-calendar-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #e5eaf0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.weekly-calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.weekly-calendar-header h3 {
+    color: #172b4d;
+    margin: 0 0 6px;
+}
+
+.weekly-calendar-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.calendar-icon {
+    font-size: 32px;
+}
+
+.weekly-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.calendar-day {
+    text-align: center;
+    padding: 12px 5px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e5eaf0;
+}
+
+.calendar-day.today {
+    border: 2px solid #0f9f83;
+    background: #ecfdf5;
+}
+
+.calendar-day .day-name {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.calendar-day .day-date {
+    display: block;
+    color: #172b4d;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.calendar-day .day-activity {
+    height: 55px;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.calendar-day .activity-bar {
+    width: 65%;
+    min-height: 5px;
+    background: #cbd5e1;
+    border-radius: 6px;
+    transition: height 0.3s ease;
+}
+
+.calendar-day .activity-bar.active {
+    background: #0f9f83;
+}
+
+.calendar-day .day-count {
+    display: block;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.inactive {
+    background: #cbd5e1;
+}
+
+.legend-dot.active {
+    background: #0f9f83;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 650px) {
+    .weekly-calendar-card {
+        padding: 15px 10px;
+    }
+
+    .weekly-calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        padding: 10px 2px;
+    }
+
+    .calendar-day .day-name {
+        font-size: 10px;
+    }
+
+    .calendar-day .day-date {
+        font-size: 12px;
+    }
+
+    .calendar-day .day-count {
+        font-size: 10px;
+    }
+}
+/* TOPIC SEARCH */
+.topic-search-section {
+    margin: 30px 0;
+}
+
+.topic-search-container {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e5eaf0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.topic-search-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.topic-search-input:focus {
+    border-color: #0f9f83;
+    box-shadow: 0 0 0 3px rgba(15, 159, 131, 0.1);
+}
+
+.topic-search-results {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.topic-search-result {
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.topic-search-result:hover {
+    background: #ecfdf5;
+    border-color: #0f9f83;
+}
+
+.topic-search-result h4 {
+    margin: 0 0 5px;
+    color: #172b4d;
+    font-size: 15px;
+}
+
+.topic-search-result p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.topic-search-empty {
+    color: #64748b;
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+@media (max-width: 650px) {
+    .topic-search-container {
+        padding: 15px;
+    }
+
+    .topic-search-input {
+        font-size: 14px;
+    }
+}

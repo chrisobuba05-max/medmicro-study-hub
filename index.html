@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MedMicro Study Hub — a Medical Microbiology Learning Platform created and developed by CHRISPINUS OBUBA.">
+<title>MedMicro Study Hub | CHRISPINUS OBUBA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="medmicro-logo.png">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+       <div class="brand">
+    <span class="brand-icon">✚</span>
+    <div>
+        <h2>MedMicro</h2>
+        <small>STUDY HUB</small>
+        <small class="creator-label">BY CHRISPINUS OBUBA</small>
+    </div>
+</div>
+
+        <div class="nav-heading">MENU</div>
+
+        <button class="nav-link active" data-page="dashboard">
+            ◫ Dashboard
+        </button>
+
+        <div class="nav-heading">MICROBIOLOGY</div>
+
+        <button class="nav-link" data-subject="virology">
+            🦠 Virology
+        </button>
+
+        <button class="nav-link" data-subject="bacteriology">
+            🔬 Bacteriology
+        </button>
+
+        <button class="nav-link" data-subject="mycology">
+            🍄 Mycology
+        </button>
+
+        <button class="nav-link" data-subject="parasitology">
+            🧬 Parasitology
+        </button>
+
+        <div class="nav-heading">MY LEARNING</div>
+
+        <button class="nav-link" data-page="bookmarks">
+            ★ Bookmarks
+        </button>
+
+        <button class="nav-link" data-page="quiz">
+            ☑ Practice MCQs
+        </button>
+
+        <div class="sidebar-footer">
+            <p>MEDICAL EDUCATION</p>
+            <small>Learn • Understand • Revise</small>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+
+            <div class="topbar-title">
+                <h3>Medical Microbiology</h3>
+                <small>Your personal learning space</small>
+            </div>
+
+            <div class="student-label">
+                <span>👨‍⚕️</span>
+                <span>Medical Student</span>
+            </div>
+        </header>
+
+
+        <section class="content-area">
+
+            <!-- DASHBOARD -->
+            <section id="dashboardPage" class="page">
+                <!-- MEDMICRO BRAND LOGO -->
+<div class="logo-container">
+    <img
+        src="medmicro-logo.png"
+        alt="MedMicro Study Hub - Created and developed by CHRISPINUS OBUBA"
+        class="main-logo"
+    >
+</div>
+
+  <div class="welcome-banner">
+    <div>
+        <p class="eyebrow">WELCOME TO MEDMICRO STUDY HUB</p>
+
+        <h1>Medical Microbiology, Made Easier.</h1>
+
+        <h2 class="creator-name">CHRISPINUS OBUBA</h2>
+
+        <p class="creator-role">Creator & Developer</p>
+
+        <p>
+            A Medical Microbiology Learning Platform designed
+            to help students explore microorganisms, understand
+            diseases and prepare confidently for medical examinations.
+        </p>
+
+        <button id="startLearning" class="primary-btn">
+            Start learning →
+        </button>
+    </div>
+
+    <div class="banner-icon">🔬</div>
+</div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>SUBJECTS</span>
+                        <h2>04</h2>
+                        <small>Learning modules</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>TOPICS</span>
+                        <h2 id="topicCount">0</h2>
+                        <small>Available topics</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>COMPLETED</span>
+                        <h2 id="completedCount">0</h2>
+                        <small>Topics studied</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>BOOKMARKS</span>
+                        <h2 id="bookmarkCount">0</h2>
+                        <small>Saved topics</small>
+                    </div>
+                </div> 
+<!-- STUDENT LEARNING PROGRESS -->
+<div class="progress-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Learning Progress</h2>
+            <p>Track your medical microbiology learning journey.</p>
+        </div>
+    </div>
+
+    <div class="progress-card">
+
+        <div class="progress-top">
+            <div>
+                <span class="progress-label">OVERALL COMPLETION</span>
+                <h2 id="progressPercentage">0%</h2>
+            </div>
+
+            <div class="progress-icon">🎯</div>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+        </div>
+
+        <div class="progress-details">
+            <div>
+                <strong id="progressCompleted">0</strong>
+                <span>Completed</span>
+            </div>
+
+            <div>
+                <strong id="progressRemaining">0</strong>
+                <span>Remaining</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- DAILY STUDY GOALS AND STREAKS -->
+<div class="study-goals-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Daily Study Goals</h2>
+            <p>Build consistency and keep your learning on track.</p>
+        </div>
+    </div>
+
+    <div class="study-goals-grid">
+
+        <div class="study-goal-card">
+            <span class="goal-icon">🎯</span>
+            <h3>Daily Learning Target</h3>
+            <p>How many topics would you like to study daily?</p>
+
+            <div class="goal-setting">
+                <input
+                    type="number"
+                    id="dailyGoalInput"
+                    min="1"
+                    max="20"
+                    value="3"
+                >
+                <button id="saveGoalBtn">Save Goal</button>
+            </div>
+
+            <div class="daily-progress">
+                <div class="daily-progress-track">
+                    <div id="dailyGoalBar"></div>
+                </div>
+
+                <p id="dailyGoalStatus">0 of 3 topics completed today</p>
+            </div>
+        </div>
+
+        <div class="study-streak-card">
+            <div class="streak-item">
+                <span>🔥</span>
+                <div>
+                    <h2 id="currentStreak">0</h2>
+                    <p>Current study streak</p>
+                </div>
+            </div>
+
+            <div class="streak-divider"></div>
+
+            <div class="streak-item">
+                <span>🏆</span>
+                <div>
+                    <h2 id="longestStreak">0</h2>
+                    <p>Longest study streak</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- WEEKLY STUDY CALENDAR -->
+<div class="weekly-calendar-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>My Weekly Study Activity</h2>
+            <p>See your learning consistency throughout the week.</p>
+        </div>
+    </div>
+
+    <div class="weekly-calendar-card">
+
+        <div class="weekly-calendar-header">
+            <div>
+                <h3>This Week</h3>
+                <p id="weeklyStudySummary">
+                    Your weekly study activity will appear here.
+                </p>
+            </div>
+
+            <span class="calendar-icon">📅</span>
+        </div>
+
+        <div id="weeklyCalendar" class="weekly-calendar-grid">
+            <!-- Daily activity will be generated by JavaScript -->
+        </div>
+
+        <div class="calendar-legend">
+            <span class="legend-dot inactive"></span>
+            <small>No study activity</small>
+
+            <span class="legend-dot active"></span>
+            <small>Topics studied</small>
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- TOPIC SEARCH -->
+<div class="topic-search-section">
+
+    <div class="section-heading">
+        <div>
+            <h2>Find a Study Topic</h2>
+            <p>Search across all medical microbiology subjects.</p>
+        </div>
+    </div>
+
+    <div class="topic-search-box">
+        <input
+            type="text"
+            id="topicSearchInput"
+            placeholder="Search topics, e.g. HIV, Malaria, Tuberculosis..."
+            autocomplete="off"
+        >
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div id="topicSearchResults" class="topic-search-results">
+        <p>Start typing to find a study topic.</p>
+    </div>
+
+</div>
+<!-- END TOPIC SEARCH -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore study modules</h2>
+                        <p>Choose a microbiology discipline to begin.</p>
+                    </div>
+                </div>
+
+                <div id="subjectGrid" class="subject-grid"></div>
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Continue your learning</h2>
+                        <p>Pick up where you left off.</p>
+                    </div>
+                </div>
+
+                <div id="recentTopics" class="recent-box">
+                    No recently studied topics yet.
+                </div>
+
+            </section>
+
+
+            <!-- SUBJECT / NOTES PAGE -->
+            <section id="notesPage" class="page hidden">
+
+                <button id="backHome" class="back-btn">
+                    ← Back to dashboard
+                </button>
+
+                <div class="notes-layout">
+
+                    <aside class="topic-sidebar">
+                        <h3 id="subjectTitle">Subject</h3>
+                        <p>STUDY TOPICS</p>
+                        <div id="topicList"></div>
+                    </aside>
+
+                    <article class="notes-content">
+
+                        <div class="notes-toolbar">
+                            <span id="topicCategory">MICROBIOLOGY</span>
+                            <button id="bookmarkBtn" class="bookmark-btn">
+                                ☆ Bookmark
+                            </button>
+                        </div>
+
+                        <div id="noteContent">
+                            <h1>Select a topic</h1>
+                        </div>
+
+                        <div class="notes-actions">
+                            <button id="completeBtn" class="primary-btn">
+                                Mark as completed
+                            </button>
+
+                            <button id="nextTopicBtn" class="secondary-btn">
+                                Next topic →
+                            </button>
+                        </div>
+
+                    </article>
+                </div>
+
+            </section>
+
+
+            <!-- BOOKMARKS PAGE -->
+            <section id="bookmarksPage" class="page hidden">
+                <h1>My Bookmarks</h1>
+                <p class="page-description">
+                    Topics you have saved for future revision.
+                </p>
+                <div id="bookmarkList"></div>
+            </section>
+
+
+            <!-- QUIZ PAGE -->
+            <section id="quizPage" class="page hidden">
+                <h1>Practice MCQs</h1>
+                <p class="page-description">
+                    Test your knowledge of medical microbiology.
+                </p>
+
+                <div class="quiz-card">
+                    <div id="quizContent"></div>
+                    <button id="nextQuestion" class="primary-btn">
+                        Next question →
+                    </button>
+                </div>
+            </section>
+
+        </section>
+
+       <footer>
+    <h3>MedMicro Study Hub</h3>
+
+    <p class="footer-creator">
+        Created and developed by <strong>CHRISPINUS OBUBA</strong>
+    </p>
+
+    <p>Medical Microbiology Learning Platform</p>
+
+    <small>
+        © 2026 CHRISPINUS OBUBA. All rights reserved.
+        For educational purposes. Use current clinical guidelines in patient care.
+    </small>
+</footer>
+
+    </main>
+
+</div>
+
+<script src="virology-library.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
